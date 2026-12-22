@@ -172,23 +172,31 @@
   ]
 }
 </script>
-<link rel="preload" as="image" href="para-assets/sinai.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="para-assets/sinai-small.webp" media="(max-width: 760px)"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="para-assets/reader.css"><link id="ui-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" media="print"></head>
+<link rel="preload" as="image" href="para-assets/sinai.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="para-assets/sinai-small.webp" media="(max-width: 760px)"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="para-assets/reader.css"><link id="ui-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" media="print"><link rel="stylesheet" href="shared/header.css"><script defer src="shared/header.js"></script><link rel="stylesheet" href="shared/footer.css"><script defer src="shared/footer.js"></script></head>
 <body id="top">
 <a href="#hashem" class="skip">Skip to content</a>
-<header class="mast">
-  <nav aria-label="Main navigation" class="wrap">
-    <a class="brand" href="https://letsechad.com/"><span class="emblem" aria-hidden="true"></span><span>L’ets Echad<small>Ezekiel 37:19</small></span></a>
-    <div class="nav-links">
-      <a href="https://letsechad.com/#start" class="nav-a">Start Here</a>
-      <a href="https://letsechad.com/teachings" class="nav-a">Teachings</a>
-      <a href="https://letsechad.com/about" class="nav-a">About</a>
-      <a href="https://letsechad.com/resources" class="nav-a">Resources</a>
-      <a href="https://letsechad.com/shalom-7mQ92" class="nav-a">Contact</a>
-      <a href="https://letsechad.com/support" class="nav-a nav-give">Give</a>
-    </div>
-    <details class="mobile popup"><summary aria-label="Menu"><svg class="ico menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></summary><div class="panel"><a href="https://letsechad.com/#start" class="mob-a">Start Here</a><a href="https://letsechad.com/teachings" class="mob-a">Teachings</a><a href="https://letsechad.com/foundation" class="mob-a">Free Course</a><a href="https://letsechad.com/about" class="mob-a">About</a><a href="https://letsechad.com/resources" class="mob-a">Resources</a><a href="https://letsechad.com/shalom-7mQ92" class="mob-a">Contact</a><a href="https://letsechad.com/support" class="mob-a">Give</a></div></details>
-  </nav>
+<header class="le-head">
+ <nav aria-label="Main navigation">
+  <a href="https://letsechad.com/" class="le-home" aria-label="L’ets Echad home">
+   <span class="le-tree" aria-hidden="true"></span>
+   <span class="le-name">L’ets Echad<small>Ezekiel 37:19</small></span>
+  </a>
+  <button type="button" class="le-toggle" aria-expanded="false" aria-label="Menu" aria-controls="le-navigation">
+   <span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="le-bars" d="M2 5H22 M2 12H22 M2 19H22"/><path class="le-x" d="M4 4L20 20 M4 20L20 4"/></svg>
+  </button>
+  <div class="le-items" id="le-navigation">
+   <a href="https://letsechad.com/#start">Start Here</a>
+   <a href="https://letsechad.com/teachings">Teachings</a>
+   <a href="https://letsechad.com/foundation">Free Course</a>
+   <a href="https://letsechad.com/about">About</a>
+   <a href="https://letsechad.com/resources">Resources</a>
+   <a href="https://letsechad.com/shalom-7mQ92">Contact</a>
+   <a href="https://letsechad.com/support" class="le-give">Give</a>
+  </div>
+ </nav>
 </header>
+<div class="le-space" aria-hidden="true"></div>
+
 <div class="cover">
  <div class="wrap">
   <div class="covertext">
@@ -838,41 +846,44 @@
   </div>
  </div>
 </aside>
-<footer class="footer" role="contentinfo">
-  <div class="ft-W">
-    <div class="ft-grid">
-      <div class="ft-brand">
-        <span class="emblem" aria-hidden="true"></span><p class="ft-tagline">“Into One Stick” · Ezekiel 37:19<br>A ministry of reunification.</p>
-        <p class="ft-url">letsechad.com</p>
-      </div>
-      <div class="ft-col">
-        <h4>Ministry</h4>
-        <a href="https://letsechad.com/about">About L’ets Echad</a>
-        <a href="https://letsechad.com/about#mission">Our Mission</a>
-        <a href="https://letsechad.com/about#matti">About Matti</a>
-        <a href="https://letsechad.com/shalom-7mQ92">Contact</a>
-      </div>
-      <div class="ft-col">
-        <h4>Content</h4>
-        <a href="https://letsechad.com/teachings">All Teachings</a>
-        <a href="https://letsechad.com/#start">Start Here</a>
-        <a href="https://letsechad.com/resources">Resources</a>
-        <a href="https://letsechad.com/glossary">Glossary</a>
-      </div>
-      <div class="ft-col">
-        <h4>Support</h4>
-        <a href="https://letsechad.com/support">Give to L’ets Echad</a>
-        <a href="https://letsechad.com/support#israel">Support Israel</a>
-        <a href="https://support.fidf.org" rel="noopener">FIDF</a>
-        <a href="https://secure.afmda.org" rel="noopener">Magen David Adom</a>
-        <a href="https://give.zakaworld.org" rel="noopener">ZAKA</a>
-      </div>
-    </div>
-    <div class="ft-bottom">
-      <p class="ft-copy">© 2026 L’ets Echad · <a href="mailto:matti@letsechad.com" style="color:inherit">matti@letsechad.com</a> · <a href="https://letsechad.com/privacy" style="color:inherit">Privacy</a></p>
-      <p class="ft-verse">“They shall become one in My hand.” · Ezekiel 37:19</p>
-    </div>
+<footer class="le-foot" id="site-footer">
+<div class="le-base">
+ <div class="le-columns">
+  <div class="le-identity">
+   <a class="le-sign" href="https://letsechad.com/">L’ets Echad</a>
+   <p class="le-motto">“Into One Stick” · Ezekiel 37:19</p>
+   <a class="le-address" href="https://letsechad.com/support">Give to L’ets Echad</a>
   </div>
+  <nav aria-label="Footer About"><h2>About</h2>
+   <a href="https://letsechad.com/about">About L’ets Echad</a>
+   <a href="https://letsechad.com/about#mission">Our Mission</a>
+   <a href="https://letsechad.com/about#matti">About Matti</a>
+   <a href="https://letsechad.com/about#matti">Invite to Speak</a>
+  </nav>
+  <nav aria-label="Footer Learn"><h2>Learn</h2>
+   <a href="https://letsechad.com/#start">Start Here</a>
+   <a href="https://letsechad.com/para">Para: Uncovered</a>
+   <a href="https://letsechad.com/teachings">All Teachings</a>
+   <a href="https://letsechad.com/foundation">Free Course</a>
+  </nav>
+  <nav aria-label="Footer Resources"><h2>Resources</h2>
+   <a href="https://letsechad.com/resources">All Resources</a>
+   <a href="https://letsechad.com/glossary">Glossary</a>
+   <a href="https://letsechad.com/resources#faq">FAQ</a>
+   <a href="https://letsechad.com/shalom-7mQ92">Contact</a>
+  </nav>
+  <nav aria-label="Footer Support Israel"><h2>Support Israel</h2>
+   <a href="https://letsechad.com/support#israel">Ways to Help</a>
+   <a href="https://support.fidf.org">FIDF</a>
+   <a href="https://secure.afmda.org">Magen David Adom</a>
+   <a href="https://give.zakaworld.org">ZAKA</a>
+  </nav>
+ </div>
+ <div class="le-end">
+  <p><span>© 2026 L’ets Echad</span><a href="mailto:matti@letsechad.com">matti@letsechad.com</a><a href="https://letsechad.com/">letsechad.com</a><a href="https://letsechad.com/privacy">Privacy</a></p>
+  <p>“They shall become one in My hand.” · Ezekiel 37:19</p>
+ </div>
+</div>
 </footer>
 <script src="para-assets/reader.js" defer></script>
 </body>

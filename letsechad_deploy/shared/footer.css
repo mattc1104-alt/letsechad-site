@@ -1,0 +1,33 @@
+.le-foot{background:#1a1108;border-top:1px solid #d4af3a47;color:#f5ebdc;font:400 15px/1.5 "Instrument Sans",system-ui,sans-serif}
+.le-foot *{box-sizing:border-box}
+.le-foot a{color:inherit;text-decoration:none}
+.le-foot a:hover,.le-foot a:focus-visible{color:#edce76;text-decoration:underline;text-underline-offset:4px}
+.le-foot a:focus-visible{outline:2px solid #edce76;outline-offset:3px}
+.le-foot p{margin:0}
+.le-foot .le-base{width:min(88%,1312px);margin:auto;padding:52px 0 24px}
+.le-foot .le-columns{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:24px}
+.le-foot .le-sign{display:inline-flex;align-items:center;gap:14px;color:#fffaf0;font:700 32px/1.1 LEHeading,"Cormorant Garamond",Georgia,serif}
+.le-foot .le-sign:before{content:"";flex:none;width:90px;height:108px;background:url(lets-echad.webp) center top/149px auto no-repeat;filter:invert(1) contrast(1.2);mix-blend-mode:screen}
+.le-foot .le-motto{font:italic 19px/1.45 "Cormorant Garamond",PEDisplay,Georgia,serif;margin:14px 0;color:#efdfc6}
+.le-foot .le-address,.le-foot h2{font:600 12px/1.5 "Instrument Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#dfc475}
+.le-foot h2{margin:6px 0 13px}
+.le-foot nav a{display:block;width:fit-content;padding:5px 0}
+.le-foot .le-end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-top:38px;padding-top:22px;border-top:1px solid #d4af3a47;color:#ddcdb8;font-size:14px}
+.le-foot .le-end p:first-child{display:flex;flex-wrap:wrap;gap:8px 16px}
+.le-foot .le-end p:last-child{font:italic 18px/1.45 "Cormorant Garamond",PEDisplay,Georgia,serif;color:#efdfc6}
+
+.le-foot .le-address{display:inline-block;border:1px solid #bd9b36;border-radius:3px;padding:11px 14px;letter-spacing:.06em}
+.le-foot .le-address:hover{color:#120e07;background:#d4af3a;text-decoration:none}
+@media(max-width:1120px){.le-foot .le-columns{grid-template-columns:repeat(4,1fr)}.le-foot .le-identity{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:16px}.le-foot .le-address{margin-left:auto}.le-foot .le-base{padding-top:32px}.le-foot nav a{padding:10px 0;min-height:44px}}
+@media(max-width:810px){.le-foot .le-columns{grid-template-columns:1fr 1fr;gap:20px 15px}.le-foot .le-identity{display:block}.le-foot .le-end p:first-child{flex-direction:column}.le-foot .le-end a{padding:6px 0}.le-foot .le-end{margin-top:22px}}
+@media print{.le-foot{display:none}}
+
+.le-foot .le-sign{gap:12px}
+@media(min-width:1121px),(max-width:810px){
+ .le-foot .le-identity{display:flex;align-items:center;flex-direction:column;text-align:center;gap:0}
+ .le-foot .le-sign{flex-direction:column;gap:5px}
+ .le-foot .le-motto{margin:5px 0 16px;font-size:18px}
+ .le-foot .le-address{margin:0}
+}
+@media(min-width:1121px){.le-foot .le-identity{border-right:1px solid #d4af3a38;padding-right:24px;margin-right:8px}}
+@media(max-width:810px){.le-foot .le-identity{padding-bottom:24px;border-bottom:1px solid #d4af3a38}}

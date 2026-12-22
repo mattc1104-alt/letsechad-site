@@ -13,6 +13,8 @@ document.getElementById('ui-font').media='all';
 
   const note=document.querySelector('.book-note');
   const bar=get('toolbar');
+  const head=document.querySelector('.le-head');
+  const headerHeight=()=>head ? head.getBoundingClientRect().height : 0;
   const line=bar.querySelector('.meter span');
   const prefix='letsechad.para.first.';
   function read(key){
@@ -68,7 +70,7 @@ document.getElementById('ui-font').media='all';
     });
   }
   function preservePlace(update){
-    const el=bar.getBoundingClientRect().top<=1 && firstVisible();
+    const el=bar.getBoundingClientRect().top<=headerHeight()+1 && firstVisible();
     const y=el && el.getBoundingClientRect().top;
     update();
     if(el)window.scrollBy(0,el.getBoundingClientRect().top-y);
@@ -94,7 +96,7 @@ document.getElementById('ui-font').media='all';
   const prompts=all('.quiz');
   function fitPanel(p){
     const r=bar.getBoundingClientRect(), panel=p.querySelector('.panel');
-    const above=r.top,below=innerHeight-r.bottom;
+    const above=r.top-headerHeight(),below=innerHeight-r.bottom;
     const up=above>below;
     panel.style.top=up?'auto':'100%';
     panel.style.bottom=up?'100%':'auto';
@@ -197,10 +199,10 @@ document.getElementById('ui-font').media='all';
   function track(){
     queued=false;
     panels.forEach(p=>{if(p.open && p.closest('.toolbar'))fitPanel(p)});
-    const edge=bar.offsetHeight+Math.min(innerHeight*.27,185);
+    const occupied=headerHeight()+bar.offsetHeight; const edge=occupied+Math.min(innerHeight*.27,185);
     const start=chapters[0].getBoundingClientRect().top;
     const end=chapters[chapters.length-1].getBoundingClientRect().bottom;
-    const p=Math.max(0,Math.min(1,(bar.offsetHeight-start)/Math.max(1,end-start-innerHeight+bar.offsetHeight)));
+    const p=Math.max(0,Math.min(1,(occupied-start)/Math.max(1,end-start-innerHeight+occupied)));
     line.style.transform='scaleX('+p+')';
     let now=null;
     for(const ch of chapters){if(ch.getBoundingClientRect().top<=edge)now=ch}
