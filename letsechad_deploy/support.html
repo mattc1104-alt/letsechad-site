@@ -230,42 +230,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:920px){.pr-grid{grid-template-columns:1fr 1fr}.pr-c.pr-feat{grid-template-columns:1fr;gap:1.5rem}.gv-g{grid-template-columns:1fr;gap:2.5rem}}
 @media(max-width:600px){.pr-grid{grid-template-columns:1fr}.gv-hero{padding:8rem 1.25rem 4rem}}
 </style>
+<link rel="stylesheet" href="shared/header.css">
+<script defer src="shared/header.js"></script>
+<link rel="stylesheet" href="shared/footer.css">
+<script defer src="shared/footer.js"></script>
 </head>
 <body>
 <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
 <a class="skipl" href="#main">Skip to content</a>
-<nav class="nav" id="nav" role="navigation" aria-label="Main">
-  <div class="nav-in">
-    <a href="/" class="nav-logo" aria-label="L'ets Echad home">
-      <img src="logo.png" alt="L'ets Echad" class="nav-logo-img" width="296" height="300" loading="lazy" decoding="async">
-      <div class="nav-logo-wrap">
-        <span class="nav-logo-name">L'ets Echad</span>
-        <span class="nav-logo-sub">Ezekiel 37:19</span>
-      </div>
-    </a>
-    <div class="nav-links">
-      <a href="/#start" class="nav-a">Start Here</a>
-      <a href="teachings" class="nav-a">Teachings</a>
-      <a href="foundation" class="nav-a">Free Course</a>
-      <a href="about" class="nav-a">About</a>
-      <a href="resources" class="nav-a">Resources</a>
-      <a href="shalom-7mQ92" class="nav-a">Contact</a>
-      <a href="support" class="nav-a nav-give">Give</a>
-    </div>
-    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob">
-      <span></span><span></span><span></span>
-    </button>
+<header class="le-head">
+ <nav aria-label="Main navigation">
+  <a href="https://letsechad.com/" class="le-home" aria-label="L’ets Echad home">
+   <span class="le-tree" aria-hidden="true"></span>
+   <span class="le-name">L’ets Echad<small>Ezekiel 37:19</small></span>
+  </a>
+  <button type="button" class="le-toggle" aria-expanded="false" aria-label="Menu" aria-controls="le-navigation">
+   <span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="le-bars" d="M2 5H22 M2 12H22 M2 19H22"/><path class="le-x" d="M4 4L20 20 M4 20L20 4"/></svg>
+  </button>
+  <div class="le-items" id="le-navigation">
+   <a href="https://letsechad.com/#start">Start Here</a>
+   <a href="https://letsechad.com/teachings">Teachings</a>
+   <a href="https://letsechad.com/foundation">Free Course</a>
+   <a href="https://letsechad.com/about">About</a>
+   <a href="https://letsechad.com/resources">Resources</a>
+   <a href="https://letsechad.com/shalom-7mQ92">Contact</a>
+   <a href="https://letsechad.com/support" class="le-give">Give</a>
   </div>
-</nav>
-<nav class="mob" id="mob" aria-label="Mobile">
-  <a href="/#start" class="mob-a">Start Here</a>
-  <a href="teachings" class="mob-a">Teachings</a>
-  <a href="foundation" class="mob-a">Free Course</a>
-  <a href="about" class="mob-a">About</a>
-  <a href="resources" class="mob-a">Resources</a>
-  <a href="shalom-7mQ92" class="mob-a">Contact</a>
-  <a href="support" class="mob-a">Give</a>
-</nav>
+ </nav>
+</header>
 
 <main id="main">
 
@@ -442,64 +434,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 </main>
 
-<footer class="footer" role="contentinfo">
-  <div class="W">
-    <div class="ft-grid">
-      <div>
-        <img src="logo.png" alt="L'ets Echad" class="ft-logo" width="296" height="300" loading="lazy" decoding="async">
-        <p class="ft-tag">"Into One Stick — Ezekiel 37:19"<br>A ministry of reunification.</p>
-        <p class="ft-url">letsechad.com</p>
-      </div>
-      <div class="ft-col">
-        <h4>Ministry</h4>
-        <a href="about">About L'ets Echad</a>
-        <a href="about#mission">Our Mission</a>
-        <a href="about#matti">About Matti</a>
-        <a href="about#matti">Invite to Speak</a>
-        <a href="shalom-7mQ92">Contact</a>
-      </div>
-      <div class="ft-col">
-        <h4>Content</h4>
-        <a href="teachings">All Teachings</a>
-        <a href="/#start">Start Here</a>
-        <a href="resources">Resources</a>
-        <a href="glossary">Glossary</a>
-        <a href="resources#faq">FAQ</a>
-      </div>
-      <div class="ft-col">
-        <h4>Support</h4>
-        <a href="support">Give to L'ets Echad</a>
-        <a href="support#israel">Support Israel</a>
-        <a href="https://support.fidf.org" target="_blank" rel="noopener">FIDF</a>
-        <a href="https://secure.afmda.org" target="_blank" rel="noopener">Magen David Adom</a>
-        <a href="https://give.zakaworld.org" target="_blank" rel="noopener">ZAKA</a>
-      </div>
-    </div>
-    <div class="ft-bottom">
-      <p class="ft-copy">© 2026 L'ets Echad · <a href="mailto:matti@letsechad.com" style="color:inherit">matti@letsechad.com</a> · <a href="privacy" style="color:inherit">Privacy</a></p>
-      <p class="ft-verse">"They shall become one in My hand." — Ezekiel 37:19</p>
-    </div>
+<footer class="le-foot" id="site-footer">
+<div class="le-base">
+ <div class="le-columns">
+  <div class="le-identity">
+   <a class="le-sign" href="https://letsechad.com/">L’ets Echad</a>
+   <p class="le-motto">“Into One Stick” · Ezekiel 37:19</p>
+   <a class="le-address" href="https://letsechad.com/support">Give to L’ets Echad</a>
   </div>
+  <nav aria-label="Footer About"><h2>About</h2>
+   <a href="https://letsechad.com/about">About L’ets Echad</a>
+   <a href="https://letsechad.com/about#mission">Our Mission</a>
+   <a href="https://letsechad.com/about#matti">About Matti</a>
+   <a href="https://letsechad.com/about#matti">Invite to Speak</a>
+  </nav>
+  <nav aria-label="Footer Learn"><h2>Learn</h2>
+   <a href="https://letsechad.com/#start">Start Here</a>
+   <a href="https://letsechad.com/para">Para: Uncovered</a>
+   <a href="https://letsechad.com/teachings">All Teachings</a>
+   <a href="https://letsechad.com/foundation">Free Course</a>
+  </nav>
+  <nav aria-label="Footer Resources"><h2>Resources</h2>
+   <a href="https://letsechad.com/resources">All Resources</a>
+   <a href="https://letsechad.com/glossary">Glossary</a>
+   <a href="https://letsechad.com/resources#faq">FAQ</a>
+   <a href="https://letsechad.com/shalom-7mQ92">Contact</a>
+  </nav>
+  <nav aria-label="Footer Support Israel"><h2>Support Israel</h2>
+   <a href="https://letsechad.com/support#israel">Ways to Help</a>
+   <a href="https://support.fidf.org">FIDF</a>
+   <a href="https://secure.afmda.org">Magen David Adom</a>
+   <a href="https://give.zakaworld.org">ZAKA</a>
+  </nav>
+ </div>
+ <div class="le-end">
+  <p><span>© 2026 L’ets Echad</span><a href="mailto:matti@letsechad.com">matti@letsechad.com</a><a href="https://letsechad.com/">letsechad.com</a><a href="https://letsechad.com/privacy">Privacy</a></p>
+  <p>“They shall become one in My hand.” · Ezekiel 37:19</p>
+ </div>
+</div>
 </footer>
 <script>
 
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40),{passive:true});
-const burger=document.getElementById('burger'),mob=document.getElementById('mob');
-function setMenu(open){
-  mob.classList.toggle('open',open);
-  burger.classList.toggle('x',open);
-  burger.setAttribute('aria-expanded',open?'true':'false');
-  burger.setAttribute('aria-label',open?'Close menu':'Open menu');
-  document.body.style.overflow=open?'hidden':'';
-}
-burger.addEventListener('click',()=>setMenu(!mob.classList.contains('open')));
-mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mob.classList.contains('open')){setMenu(false);burger.focus();}});
+
 if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.fu').forEach(el=>obs.observe(el));}
 if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)
-  document.querySelectorAll('.fu').forEach(el=>el.classList.add('in'));}
+  document.querySelectorAll('.fu').forEach(el=>el.classList.add('in'));
 </script>
 </body>
 </html>
