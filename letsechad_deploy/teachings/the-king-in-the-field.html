@@ -182,7 +182,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <script defer="" src="../shared/header.js"></script>
 <link href="../shared/footer.css" rel="stylesheet"/>
 <script defer="" src="../shared/footer.js"></script>
-<link href="/shared/study.css" rel="stylesheet"/></head>
+<link href="/shared/study.css" rel="stylesheet"/><style media="screen">
+.study-page header.t-hero.mast{background:linear-gradient(90deg,#0f0905ed,#100a05aa 36%,transparent 60%),var(--study-art) 60% 14%/cover;min-height:40vw}
+.study-page .mast .study-mast-inner>*{max-width:47%}
+.study-page .mast h1.t-title{font-size:clamp(3rem,5.3vw,6rem)}
+@media(max-width:1000px){
+.study-page header.t-hero.mast{background:#130d08;display:block;min-height:0}
+.study-page header.t-hero.mast:before{content:"";display:block;aspect-ratio:2.25;background:linear-gradient(transparent 75%,#130d08),var(--study-art) right top/cover}
+.study-page .mast .study-mast-inner{padding:1rem 0 2rem}
+.study-page .mast .study-mast-inner>*{max-width:100%}
+.study-page .mast h1.t-title{font-size:clamp(2.45rem,8vw,4rem)}
+}
+@media(max-width:600px){.study-page header.t-hero.mast:before{aspect-ratio:1.78}}
+</style></head>
 <body class="study-page">
 <a class="skipl" href="#main">Skip to content</a>
 <header class="le-head">
@@ -205,7 +217,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 </nav>
 </header>
-<header class="t-hero mast" style="--study-art:url(/art/21.webp)"><span aria-hidden="true" class="pv-wm">אלול</span>
+<header class="t-hero mast" style="--study-art:url(/art/boaz-hero.webp)"><span aria-hidden="true" class="pv-wm">אלול</span>
 <div class="t-hero-in study-mast-inner">
 <a class="t-back" href="../teachings">All Teachings</a>
 <span class="t-tag">Second Exodus Conference 2024 · Part One</span>
