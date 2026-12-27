@@ -430,10 +430,312 @@ main .next:is(:hover,:focus-visible),.moregrid a:hover .next{background-size:100
 <div class="actions"><a class="btn" href="para">Read Para: Uncovered <span>→</span></a><a class="next" href="#questions">Find your question <span>↓</span></a></div>
 </div>
 </section>
-<section class="pad wrap doorway" id="start">
-<div class="intro"><div><span class="label">Where to begin</span><h2>Shalom, <em>Beloved.</em></h2></div>
-<div><p>How do you explain to someone that the reason you’re questioning what you were taught is that you took it seriously enough to go back and read it?</p>
-<a class="next" href="shalom-7mQ92">Send me your question <span>→</span></a></div></div>
+<!-- PERSONAL INVITATION -->
+<style>
+.le-invitation {
+  --inv-gold: #89682f;
+  --inv-ink: #302d26;
+  --inv-body: #514b40;
+  --inv-paper: #faf7ef;
+
+  position: relative;
+  background: var(--inv-paper);
+  padding: clamp(64px, 7vw, 108px) 6%;
+  color: var(--inv-ink);
+  overflow: hidden;
+}
+
+.le-invitation *,
+.le-invitation *::before,
+.le-invitation *::after {
+  box-sizing: border-box;
+}
+
+.le-invitation-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(48px, 7vw, 100px);
+  align-items: center;
+}
+
+.le-invitation-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  color: var(--inv-gold);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.le-invitation-label::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: #b59a68;
+}
+
+.le-invitation h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(44px, 4.6vw, 68px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--inv-ink);
+  margin: 0 0 28px;
+}
+
+.le-invitation h2 em {
+  color: var(--inv-gold);
+  font-weight: 400;
+}
+
+.le-invitation p {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(17px, 1.3vw, 19px);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--inv-body);
+  margin: 0 0 18px;
+}
+
+.le-invitation .le-invitation-closing {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(23px, 2vw, 28px);
+  font-style: italic;
+  line-height: 1.45;
+  color: #755625;
+  margin: 26px 0 0;
+  text-wrap: pretty;
+}
+
+.le-invitation-personal {
+  position: relative;
+  padding: 20px 0 20px clamp(40px, 5vw, 76px);
+}
+
+.le-invitation-personal::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #cbb78e 18%,
+    #cbb78e 82%,
+    transparent
+  );
+}
+
+.le-invitation-icon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  color: var(--inv-gold);
+  margin-bottom: 20px;
+}
+
+.le-invitation h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(29px, 2.6vw, 38px);
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--inv-ink);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+.le-invitation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #765521;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  padding: 10px 0 7px;
+  border-bottom: 1px solid #b59a68;
+  transition: color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.le-invitation-link svg {
+  width: 21px;
+  height: 21px;
+  transition: transform 0.25s ease;
+}
+
+.le-invitation-link:hover {
+  color: #49330f;
+  border-color: #49330f;
+}
+
+.le-invitation-link:hover svg {
+  transform: translateX(5px);
+}
+
+.le-invitation-link:focus-visible {
+  outline: 2px solid var(--inv-gold);
+  outline-offset: 6px;
+}
+
+.le-invitation .le-invitation-signature {
+  margin: 28px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  color: #66502c;
+}
+
+@media (max-width: 780px) {
+  .le-invitation {
+    padding: 56px 7%;
+  }
+
+  .le-invitation-inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    max-width: 560px;
+  }
+
+  .le-invitation-personal {
+    padding: 38px 0 0;
+  }
+
+  .le-invitation-personal::before {
+    width: 100%;
+    height: 1px;
+    bottom: auto;
+    background: linear-gradient(
+      to right,
+      #cbb78e,
+      #cbb78e 55%,
+      transparent
+    );
+  }
+
+  .le-invitation h2 {
+    margin-bottom: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-invitation-link,
+  .le-invitation-link svg {
+    transition: none;
+  }
+}
+</style>
+
+<section class="le-invitation"
+ id="start"
+         aria-labelledby="le-invitation-title">
+
+  <div class="le-invitation-inner">
+
+    <!-- LEFT: THE WELCOME -->
+    <div class="le-invitation-welcome">
+
+      <div class="le-invitation-label">
+        A personal invitation
+      </div>
+
+      <h2 id="le-invitation-title">
+        Shalom, <em>Beloved.</em>
+      </h2>
+
+      <p>
+        Wherever you are in your journey,
+        there’s more to discover.
+      </p>
+
+      <p>
+        Here we explore the Torah and the Prophets,
+        the richness of the Hebrew language, and
+        what it means to draw close to HaShem.
+      </p>
+
+      <p class="le-invitation-closing">
+        Bring your questions, open the Scriptures,
+        and study with me.
+      </p>
+
+    </div>
+
+    <!-- RIGHT: THE PERSONAL CONNECTION -->
+    <div class="le-invitation-personal">
+
+      <svg class="le-invitation-icon"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <rect x="2" y="4" width="20"
+              height="16" rx="2"/>
+        <path d="M2 6l10 7 10-7"/>
+        <path d="M2 18l7-7"/>
+        <path d="M22 18l-7-7"/>
+      </svg>
+
+      <h3>Is there something on your heart?</h3>
+
+      <p>
+        If there’s a question you’re still
+        wrestling with, or you haven’t been able
+        to find the answers you’re looking for,
+        I invite you to write to me.
+      </p>
+
+      <p>
+        Sometimes it helps to have someone
+        to study with.
+      </p>
+
+      <a class="le-invitation-link"
+         href="/shalom-7mQ92">
+
+        Send me your question
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M3 12h18"/>
+          <path d="M15 6l6 6-6 6"/>
+        </svg>
+
+      </a>
+
+      <p class="le-invitation-signature">
+        Matti Kahana
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- END PERSONAL INVITATION -->
+ <section class="pad wrap doorway">
 <article class="feature dark">
 <span class="label">Start here &nbsp; · &nbsp; A Torah teaching for those coming home</span>
 <h3>Para: <em>Uncovered</em></h3>
