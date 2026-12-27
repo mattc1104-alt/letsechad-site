@@ -1,6 +1,6 @@
 .study-page header.t-hero.mast{
  background:linear-gradient(90deg,#120d09 40%,#120d09ba 48%,transparent 64%),var(--wide-art) right center/cover no-repeat,#120d09;
- min-height:40vw
+ min-height:min(36rem,62svh,38vw)
 }
 .study-page .mast .study-mast-inner>*{max-width:47%;overflow-wrap:anywhere}
 .study-page .mast h1.t-title{font-size:clamp(3rem,5vw,6rem)}
@@ -12,3 +12,11 @@
  .study-page .mast h1.t-title{font-size:clamp(2.45rem,8vw,4rem)}
 }
 .study-page .le-head + header.t-hero.mast{margin-top:var(--le-height,0px)}
+@media(min-width:1001px){
+ .study-page header.t-hero.mast{min-height:clamp(26rem,min(62svh,38vw),36rem)}
+ .study-page header.mast .study-mast-inner{padding:clamp(1.5rem,4vh,3rem) 0}
+ .study-page header.mast h1.t-title{font-size:clamp(3rem,4.4vw,4.75rem);line-height:1.01;margin:.15em 0}
+ .study-page header.mast .study-mast-inner p{font-size:clamp(1.05rem,1.35vw,1.27rem);line-height:1.35}
+ .study-page header.mast .t-back{margin-bottom:1.1rem}
+ .study-page header.mast .study-begin{margin-top:1rem}
+}
