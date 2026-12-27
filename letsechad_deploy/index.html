@@ -173,8 +173,26 @@ main h1 em{display:block;margin-top:.04em}
 .theme{font-size:1.5rem;grid-column:2}
 .threads summary:after{grid-row:1/3;grid-column:3;margin:0;text-align:center}
 .threads p{max-width:100%}
-.feature{background:linear-gradient(0deg,#100b06 8%,#100b06ee 55%,transparent 96%),url(para-assets/sinai-small.webp) center 35%/cover;padding:13rem 7% 2.2rem}
-.feature p{max-width:100%}
+.feature {
+  background: #100b06;
+  padding: 0 7% 2.2rem;
+  overflow: hidden;
+}
+
+.feature::before {
+  content: "";
+  display: block;
+  margin: 0 -8.14% 1.6rem;
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(
+      to top,
+      #100b06 0%,
+      transparent 40%
+    ),
+    url(para-assets/sinai-small.webp)
+    center center / cover no-repeat;
+}.feature p{max-width:100%}
 }
 @media(max-width:760px){
 .grove{padding:clamp(12rem,52vw,19rem) 0 2.6rem;min-height:0}
@@ -693,7 +711,7 @@ main .next:is(:hover,:focus-visible),.moregrid a:hover .next{background-size:100
         <path d="M22 18l-7-7"/>
       </svg>
 
-      <h3>Is there something on your heart?</h3>
+      <h3>Let's Study Together.</h3>
 
       <p>
         If there’s a question you’re still
