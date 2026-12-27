@@ -296,9 +296,55 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <script defer src="shared/header.js"></script>
 <link rel="stylesheet" href="shared/footer.css">
 <script defer src="shared/footer.js"></script>
-</head>
+<style>
+@font-face{font-family:ResourceTitle;src:url(/para-assets/cormorant-garamond-400Regular.woff2);font-display:swap}
+#main{--serif:ResourceTitle,Georgia,serif;--cream:#fbf7ec;--parch:#f5efdf;--stone:#594833;--bdr:#dacdb1;margin-top:var(--le-height,81px)}
+#main [hidden]{display:none!important}
+#main .pg-hero{background:linear-gradient(90deg,#120d09 40%,transparent 72%),url(/art/00-hero.webp) right 57%/cover;text-align:left;padding:clamp(2rem,5vh,4rem) 6%}
+.pg-hero-in{max-width:1120px;margin:auto}
+#main .pg-hero p{margin:0;max-width:31rem;color:#ffefd5;font:1.2rem/1.5 Georgia,serif}
+#main .pg-hero .eyebrow{font:600 .75rem/1.5 var(--sans);color:#edcb78;letter-spacing:.15em}
+#main h1{font-size:clamp(3.5rem,6.5vw,6.25rem);margin:.14em 0}
+#lookup{max-width:30rem;margin-top:1.4rem}
+#lookup input{background:#fffaf0;color:#221808;font:1rem var(--sans);border:0;border-radius:4px;width:100%;padding:1rem}
+#lookup input:focus-visible{outline-color:#efca76}
+#hits{max-height:15rem;overflow:auto;background:#fffbf1;color:#261b11}
+#hits a{display:block;padding:.7rem 1rem;border-top:1px solid #dfd3bb;color:inherit;line-height:1.4}
+#hits a:is(:hover,:focus){background:#f4e4bc}
+#hits small{display:block;color:#735524}
+#status{display:block;color:#ffebc5;font-size:.9rem}
+#main .res-nav{top:var(--le-height,81px);z-index:20;padding:.45rem 0}
+#main .res-nav-a{font-size:.92rem;text-transform:none;letter-spacing:0;padding:.6rem .95rem;color:#543b1d}
+#main .res-nav-a:is(.on,:hover){background:#312310;color:#fff6dc}
+#main :is(section,.faq-item,.guide-c,.ext-c,.read-c,.cat-card){scroll-margin-top:5rem}
+#main section{padding:clamp(2.3rem,4vw,4rem) 0!important}
+#main h2{font-size:clamp(2.35rem,4vw,3.6rem)}
+#main .cat-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+#main .cat-card{display:flex;align-items:center;text-align:left;gap:.85rem;padding:1.1rem;background:#fffdf7}
+#main .cat-card:after{content:"↗";margin-left:auto;color:#865f24}
+#main .cat-card-n{margin:0;color:#866327;font-size:.78rem}
+#main .cat-card-t{font:500 1rem/1.35 var(--sans);color:#271e12}
+#main :is(.cat-card,.guide-c,.ext-c,.read-c,.faq-item){border-radius:5px}
+#main a:is(.cat-card,.guide-c,.ext-c):hover{border-color:#9d752f;background:#fff9e8;transform:none}
+#main :is(.guide-t,.read-t,.ext-name,.faq-q,.ext-cat-hd h3){font:normal 1.65rem/1.18 var(--serif)}
+#main :is(.guide-d,.read-d,.ext-d,.faq-a,.body-md){font:1.04rem/1.65 Georgia,serif;color:#503d28}
+#main :is(.ext-use,.read-ref,.ext-lnk,.guide-btn,.guide-soon){font-size:.84rem;letter-spacing:.03em}
+#main .read-num,#main .ext-cat-tag{color:#795415}
+#main .ext-cat-hd{flex-wrap:wrap}
+#main .ext-cat-tag{white-space:normal}
+#main .read-c{gap:.6rem}
+@media(max-width:900px){
+ #main .pg-hero{background:linear-gradient(90deg,#120d09fa,#120d09a6),url(/art/00.webp) center/cover}
+ #main .res-nav{position:static}
+ #main .res-nav-in{gap:.15rem;padding:0 .5rem}
+ #main .res-nav-a{font-size:.86rem;padding:.55rem .6rem}
+ #main .pg-hero p{font-size:1.06rem}
+ #main .read-c{padding:1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
 <body>
-<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
+
 <a class="skipl" href="#main">Skip to content</a>
 <header class="le-head">
  <nav aria-label="Main navigation">
@@ -323,16 +369,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <main id="main">
 
-<div class="pg-hero">
-  <div class="pg-hero-in">
-    <p class="eyebrow" style="justify-content:center;display:flex;gap:.75rem;margin-bottom:1.1rem">
-      <span style="display:block;width:24px;height:1px;background:var(--gold);opacity:.5;margin-top:.55rem"></span>Study Tools &amp; References<span style="display:block;width:24px;height:1px;background:var(--gold);opacity:.5;margin-top:.55rem"></span>
-    </p>
-    <h1 class="sh sh-lg" style="margin-bottom:.9rem">Resources</h1>
-    <p>Everything we've found useful for understanding who Ephraim is, what Torah says, and what return looks like. Vetted, organized, and pointed in the right direction.</p>
-  </div>
-</div>
-
+<div class="pg-hero"><div class="pg-hero-in">
+<p class="eyebrow">Study tools &amp; references</p>
+<h1 class="sh">Resources</h1>
+<p>What would you like to study? Look up a term, explore a question or find a passage to read.</p>
+<div role="search" id="lookup" hidden><input id="find" type="search" placeholder="Search terms, questions and guides" aria-label="Search resources" aria-controls="hits" autocomplete="off"><span id="status" role="status"></span><div id="hits"></div></div>
+</div></div>
 <nav class="res-nav" aria-label="Page sections">
   <div class="res-nav-in">
     <a href="#glossary" class="res-nav-a">Glossary</a>
@@ -791,18 +833,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </footer>
 
 <script>
-
-if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.fu').forEach(el=>obs.observe(el));}
-if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)
-  document.querySelectorAll('.fu').forEach(el=>el.classList.add('in'));
-const resNavLinks=document.querySelectorAll('.res-nav-a');
-const resSections=document.querySelectorAll('section[id]');
-window.addEventListener('scroll',()=>{
-  let c='';
-  resSections.forEach(s=>{if(scrollY>=s.offsetTop-140)c=s.id});
-  resNavLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));
-},{passive:true});
-</script>
-</body>
-</html>
+(()=>{
+ const items=[], box=document.querySelector('#lookup'), input=box.querySelector('input'), hits=box.querySelector('#hits'), status=box.querySelector('#status');
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'');
+ const sections=[...document.querySelectorAll('main section[id]')];
+ const nav=[...document.querySelectorAll('.res-nav-a')];
+ function update(){const id=sections.filter(x=>x.getBoundingClientRect().top<=165).pop()?.id;nav.forEach(a=>a.classList.toggle('on',a.hash==='#'+id))}
+ addEventListener('scroll',update,{passive:true});update();
+ document.querySelectorAll('.cat-card,.faq-item,.read-c,.ext-c,.guide-c').forEach((el,i)=>{
+ el.id ||= 'resource-'+i;
+ const name=el.querySelector('.cat-card-t,.faq-q span,.read-t,.ext-name,.guide-t').textContent.trim();
+ items.push([name,el.closest('section').querySelector('h2').textContent,'#'+el.id,el.textContent])
+ });
+ for(const [term,id] of [["L'ets Echad", "panel-core"], ["Echad", "panel-core"], ["Etz", "panel-core"], ["Judah / House of Judah", "panel-core"], ["Ephraim / House of Ephraim", "panel-core"], ["House of Judah", "panel-core"], ["House of Israel", "panel-core"], ["Northern Kingdom", "panel-core"], ["Southern Kingdom", "panel-core"], ["Two Sticks", "panel-core"], ["One Stick", "panel-core"], ["Israel", "panel-core"], ["Covenant", "panel-core"], ["Teshuvah", "panel-core"], ["Shuv", "panel-core"], ["Return", "panel-core"], ["Scattering", "panel-core"], ["Ingathering", "panel-core"], ["Restoration", "panel-core"], ["Reunification", "panel-core"], ["Lo-Ammi", "panel-core"], ["Ammi", "panel-core"], ["Remnant", "panel-core"], ["Ger", "panel-core"], ["Goyim / Gentile", "panel-core"], ["Noahide", "panel-core"], ["Torah", "panel-tanakh"], ["Tanakh", "panel-tanakh"], ["Chumash", "panel-tanakh"], ["Nevi'im", "panel-tanakh"], ["Ketuvim", "panel-tanakh"], ["Parashah", "panel-tanakh"], ["Parashat Hashavua", "panel-tanakh"], ["Aliyah", "panel-tanakh"], ["Haftarah", "panel-tanakh"], ["Mikra", "panel-tanakh"], ["Mitzvah / Mitzvot", "panel-tanakh"], ["Halakhah", "panel-tanakh"], ["Aggadah", "panel-tanakh"], ["Midrash", "panel-tanakh"], ["Peshat", "panel-tanakh"], ["Remez", "panel-tanakh"], ["Derash", "panel-tanakh"], ["Sod", "panel-tanakh"], ["High-Context Reading", "panel-tanakh"], ["Prooftext", "panel-tanakh"], ["Hebrew Root / Shoresh", "panel-tanakh"], ["Oral Torah", "panel-tanakh"], ["Mesorah", "panel-tanakh"], ["Minhag", "panel-tanakh"], ["Rabbinic Judaism", "panel-tanakh"], ["Geulah", "panel-return"], ["Galut / Exile", "panel-return"], ["Diaspora", "panel-return"], ["Circumcised Heart", "panel-return"], ["Stiff-Necked", "panel-return"], ["Backsliding", "panel-return"], ["Divorce", "panel-return"], ["Lo-Ruhamah", "panel-return"], ["Ruhamah", "panel-return"], ["Idolatry", "panel-return"], ["Apostasy", "panel-return"], ["Captivity / Return from Captivity", "panel-return"], ["Jew / Jewish", "panel-identity"], ["Judahite", "panel-identity"], ["Israelite", "panel-identity"], ["Hebrew", "panel-identity"], ["Ephraimite", "panel-identity"], ["Lost Tribes", "panel-identity"], ["Ger Toshav", "panel-identity"], ["Ger Tzedek / Conversion", "panel-identity"], ["Erev Rav / Mixed Multitude", "panel-identity"], ["Tribal Identity", "panel-identity"], ["Prophetic Identity", "panel-identity"], ["Messianic", "panel-identity"], ["Hebrew Roots Movement", "panel-identity"], ["Karaism / Karaite", "panel-identity"], ["Torah-Observant", "panel-identity"], ["Klal Yisrael", "panel-identity"], ["Am Yisrael", "panel-identity"], ["Israel", "panel-careful"], ["Church / Ecclesia", "panel-careful"], ["Kingdom", "panel-careful"], ["Salvation", "panel-careful"], ["Grace", "panel-careful"], ["Faith", "panel-careful"], ["Law", "panel-careful"], ["Fulfilled / Abolished", "panel-careful"], ["New Covenant / Brit Chadashah", "panel-careful"], ["Old Covenant", "panel-careful"], ["Clean / Unclean (Tahor / Tamei)", "panel-careful"], ["Legalism", "panel-careful"], ["Chosen / Election", "panel-careful"], ["Two-House / Two House Theology", "panel-careful"], ["Tikkun", "panel-careful"], ["Avodah", "panel-worship"], ["Shachah", "panel-worship"], ["Yirah", "panel-worship"], ["Ahavah", "panel-worship"], ["Emunah", "panel-worship"], ["Bitachon", "panel-worship"], ["Chesed", "panel-worship"], ["Kadosh", "panel-worship"], ["Kedushah / Holiness", "panel-worship"], ["Korban", "panel-worship"], ["Shema", "panel-worship"], ["Mishkan", "panel-worship"], ["Beit HaMikdash", "panel-worship"], ["Kohen / Priest", "panel-worship"], ["Shabbat", "panel-time"], ["Erev Shabbat", "panel-time"], ["Havdalah", "panel-time"], ["Moed / Moedim", "panel-time"], ["Pesach", "panel-time"], ["Shavuot", "panel-time"], ["Yom Teruah", "panel-time"], ["Yom Kippur", "panel-time"], ["Sukkot", "panel-time"], ["Rosh Chodesh", "panel-time"], ["Kashrut / Kosher", "panel-time"], ["Tzitzit", "panel-time"], ["Mezuzah", "panel-time"], ["Counting the Omer", "panel-time"], ["Zmanim", "panel-time"], ["Tefillin", "panel-time"], ["Abraham", "panel-people"], ["Isaac", "panel-people"], ["Jacob / Israel", "panel-people"], ["Joseph", "panel-people"], ["Jeroboam", "panel-people"], ["Rehoboam", "panel-people"], ["Elijah", "panel-people"], ["Hosea", "panel-people"], ["Jeremiah", "panel-people"], ["Ezekiel", "panel-people"], ["Jerusalem / Zion", "panel-people"], ["Samaria", "panel-people"], ["Assyria", "panel-people"], ["Land of Israel / Eretz Israel", "panel-people"], ["Exegesis", "panel-study"], ["Eisegesis", "panel-study"], ["Literary Context", "panel-study"], ["Historical Context", "panel-study"], ["Covenant Context", "panel-study"], ["Intertextuality", "panel-study"], ["Machloket", "panel-study"], ["Machloket L'Shem Shamayim", "panel-study"], ["Confirmation Bias", "panel-study"], ["Cognitive Dissonance", "panel-study"], ["Primary Source", "panel-study"], ["Testing Claims", "panel-study"], ["Genetic Fallacy", "panel-study"], ["Messiah / Christ", "panel-christian"], ["New Testament", "panel-christian"], ["Replacement Theology / Supersessionism", "panel-christian"], ["Paul / Pauline Theology", "panel-christian"], ["Grace vs. Law", "panel-christian"], ["Fulfillment Theology", "panel-christian"], ["Dispensationalism", "panel-christian"], ["Leaving Christianity / Deconstruction", "panel-christian"], ["Pharisee / Pharisaic", "panel-christian"], ["Grafted In", "panel-christian"], ["Bloodline Obsession", "panel-errors"], ["Tribal Speculation", "panel-errors"], ["Antisemitism", "panel-errors"], ["Appropriation", "panel-errors"], ["Pretending to Be Jewish", "panel-errors"], ["Syncretism", "panel-errors"], ["Strange Fire", "panel-errors"], ["Adding to / Taking From Torah", "panel-errors"], ["Private Revelation", "panel-errors"], ["Untested Prophecy", "panel-errors"], ["Spiritual Manipulation", "panel-errors"], ["Genetic Certainty", "panel-errors"], ["Anti-Judaism", "panel-errors"], ["False Humility", "panel-errors"]]){
+ const card=document.querySelector('.cat-card[href$="#'+id+'"]');
+ if(card)items.push([term,'Glossary · '+card.querySelector('.cat-card-t').textContent,'glossary#'+id,term])
+ }
+ function search(){
+ const q=norm(input.value.trim());hits.replaceChildren();status.textContent='';if(!q)return;
+ const rows=items.filter(r=>norm(r[3]).includes(q)).sort((a,b)=>Number(norm(b[0]).startsWith(q))-Number(norm(a[0]).startsWith(q)));
+ status.textContent=rows.length?rows.length+(rows.length===1?' result':' results'):'No matches. Try a shorter phrase or browse below.';
+ for(const [name,group,url] of rows){
+ const a=document.createElement('a'),small=document.createElement('small');a.href=url;small.textContent=group;a.append(name,small);
+ if(url.startsWith('#'))a.onclick=e=>{e.preventDefault();const target=document.querySelector(url);if(target.matches('details'))target.open=true;input.value='';search();location.hash=url;target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()};
+ hits.append(a)
+ }
+ hits.scrollTop=0
+ }
+ input.oninput=search;input.onkeydown=e=>{if(e.key==='Enter')hits.firstElementChild?.click()};
+ box.hidden=false
+})();
+</script></body></html>
